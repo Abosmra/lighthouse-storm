@@ -26,6 +26,39 @@ Assets go in `public/models`, `public/textures` and `public/sounds`. Load them a
 
 Work on your own branch, merge into `main` every few days, and pull before you start.
 
+## Free asset sources
+
+Always check each asset's licence. CC0 needs no credit; CC BY needs credit in the table below; avoid NC (non-commercial) only if you plan to sell this. Prefer `.glb` for models.
+
+**3D models and animation**
+- [Poly Pizza](https://poly.pizza/): low-poly models, mostly CC0
+- [Quaternius](https://quaternius.com/): CC0 model packs, including animated animals and characters
+- [Kenney](https://kenney.nl/): CC0 packs (boats, nature, buildings)
+- [Sketchfab](https://sketchfab.com/): filter by "Downloadable"; check each licence
+- [Mixamo](https://www.mixamo.com/): rigged characters and animations (walk, idle)
+- [Fab](https://www.fab.com/): has free models; check the licence
+- [FreePoly](https://www.freepoly.org/)
+- [OpenGameArt](https://opengameart.org/) and [itch.io free assets](https://itch.io/game-assets/free)
+
+**Textures and skies (HDRIs)**
+- [Poly Haven](https://polyhaven.com/): CC0 textures, HDRI skies and models
+- [ambientCG](https://ambientcg.com/): CC0 textures (rock, sand, grass)
+- [FreeStylized](https://freestylized.com/): stylized textures and skyboxes
+- [Share Textures](https://www.sharetextures.com/)
+- [Textures.com](https://www.textures.com/): free tier, needs an account
+
+**Sound effects**
+- [Freesound](https://freesound.org/): filter by CC0 (waves, rain, thunder, fire, seagulls)
+- [Mixkit](https://mixkit.co/)
+- [SoundBible](https://soundbible.com/free-sound-effects-1.html)
+- [Free SFX](https://freesfx.co.uk/)
+- [SoundJay](https://www.soundjay.com/)
+
+**Music**
+- [FreePD](https://freepd.com/): public domain
+- [Free Music Archive](https://freemusicarchive.org/)
+- [Incompetech](https://incompetech.com/): CC BY, credit Kevin MacLeod
+
 ## Credits
 
 List every model, texture and sound here with its author and licence.

@@ -1,4 +1,4 @@
-// Person B — Rain (guide step 4)
+// Zeyad — Rain (guide step 4)
 // Uses: LineSegments + BufferGeometry, setDrawRange. Reads world.storm.
 import * as THREE from 'three';
 import { world } from '../world.js';

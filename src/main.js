@@ -1,9 +1,9 @@
-// Shared: renderer, scene, camera and the main loop (Person A, guide step 1).
+// Shared: renderer, scene, camera and the main loop (Mohamed, guide step 1).
 // Change this file only after telling the other person.
 import * as THREE from "three";
 import "./style.css";
 
-// Person A
+// Mohamed
 import * as sky from "./environment/sky.js";
 import * as water from "./environment/water.js";
 import * as lights from "./environment/lights.js";
@@ -13,7 +13,7 @@ import * as beam from "./environment/beam.js";
 import * as fire from "./environment/fire.js";
 import * as cameraControls from "./environment/camera.js";
 
-// Person B
+// Zeyad
 import * as models from "./life/models.js";
 import * as boat from "./life/boat.js";
 import * as animals from "./life/animals.js";
@@ -41,7 +41,7 @@ const modules = [
   cameraControls,
 ];
 
-// TODO (A, step 1): create the renderer, scene and camera here.
+// TODO (Mohamed, step 1): create the renderer, scene and camera here.
 let renderer, scene, camera;
 
 renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -68,11 +68,11 @@ function loop() {
   const dt = timer.getDelta();
   const time = timer.getElapsed();
   for (const m of modules) m.update(dt, time);
-  // TODO (A, step 1): render the scene, and switch to renderer.setAnimationLoop.
+  // TODO (Mohamed, step 1): render the scene, and switch to renderer.setAnimationLoop.
   renderer.render(scene, camera);
 }
 renderer.setAnimationLoop(loop);
-// TODO (A, step 1): handle window resize.
+// TODO (Mohamed, step 1): handle window resize.
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();

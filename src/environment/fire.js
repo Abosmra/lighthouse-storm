@@ -1,4 +1,4 @@
-// Person A — Fire (guide step 9)
+// Mohamed — Fire (guide step 9)
 // Uses: Points + AdditiveBlending, flickering PointLight. Writes world.firePosition.
 import * as THREE from 'three';
 import { world } from '../world.js';

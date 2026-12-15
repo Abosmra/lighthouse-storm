@@ -1,4 +1,4 @@
-// Person B — Static models (guide step 1)
+// Zeyad — Static models (guide step 1)
 // Uses: GLTFLoader, LoadingManager, public/models/*.glb. Writes world.lampPosition.
 import * as THREE from 'three';
 import { world } from '../world.js';

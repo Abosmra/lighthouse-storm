@@ -1,4 +1,4 @@
-// Person B — Moving boat (guide step 2)
+// Zeyad — Moving boat (guide step 2)
 // Uses: CatmullRomCurve3. Reads world.getWaveHeight, world.storm.
 import * as THREE from 'three';
 import { world } from '../world.js';

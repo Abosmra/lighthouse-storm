@@ -1,4 +1,4 @@
-// Person A — Sea (guide step 3)
+// Mohamed — Sea (guide step 3)
 // Uses: Water from 'three/addons/objects/Water.js', public/textures/waternormals.jpg. Writes world.getWaveHeight.
 import * as THREE from 'three';
 import { world } from '../world.js';

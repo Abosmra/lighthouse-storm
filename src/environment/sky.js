@@ -1,4 +1,4 @@
-// Person A — Sky and sun (guide step 2)
+// Mohamed — Sky and sun (guide step 2)
 // Uses: Sky from 'three/addons/objects/Sky.js', PMREMGenerator. Writes world.sunDirection.
 import * as THREE from 'three';
 import { world } from '../world.js';

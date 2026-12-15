@@ -1,0 +1,47 @@
+// Shared: renderer, scene, camera and the main loop (Person A, guide step 1).
+// Change this file only after telling the other person.
+import * as THREE from 'three';
+import './style.css';
+
+// Person A
+import * as sky from './environment/sky.js';
+import * as water from './environment/water.js';
+import * as lights from './environment/lights.js';
+import * as island from './environment/island.js';
+import * as grass from './environment/grass.js';
+import * as beam from './environment/beam.js';
+import * as cameraControls from './environment/camera.js';
+
+// Person B
+import * as models from './life/models.js';
+import * as boat from './life/boat.js';
+import * as animals from './life/animals.js';
+import * as rain from './life/rain.js';
+import * as lightning from './life/lightning.js';
+import * as fire from './life/fire.js';
+import * as audio from './life/audio.js';
+import * as ui from './life/ui.js';
+
+// Order matters: the world first, then what lives in it.
+const modules = [
+  sky, water, lights, island, grass,
+  models, beam, boat, animals, rain, lightning, fire, audio, ui,
+  cameraControls,
+];
+
+// TODO (A, step 1): create the renderer, scene and camera here.
+let renderer, scene, camera;
+
+for (const m of modules) await m.init(scene, camera, renderer);
+
+const clock = new THREE.Clock();
+function loop() {
+  const dt = clock.getDelta();
+  const time = clock.elapsedTime;
+  for (const m of modules) m.update(dt, time);
+  // TODO (A, step 1): render the scene, and switch to renderer.setAnimationLoop.
+  requestAnimationFrame(loop);
+}
+loop();
+
+// TODO (A, step 1): handle window resize.

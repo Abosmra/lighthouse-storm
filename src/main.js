@@ -10,6 +10,7 @@ import * as lights from './environment/lights.js';
 import * as island from './environment/island.js';
 import * as grass from './environment/grass.js';
 import * as beam from './environment/beam.js';
+import * as fire from './environment/fire.js';
 import * as cameraControls from './environment/camera.js';
 
 // Person B
@@ -18,14 +19,13 @@ import * as boat from './life/boat.js';
 import * as animals from './life/animals.js';
 import * as rain from './life/rain.js';
 import * as lightning from './life/lightning.js';
-import * as fire from './life/fire.js';
 import * as audio from './life/audio.js';
 import * as ui from './life/ui.js';
 
 // Order matters: the world first, then what lives in it.
 const modules = [
-  sky, water, lights, island, grass,
-  models, beam, boat, animals, rain, lightning, fire, audio, ui,
+  sky, water, lights, island, grass, fire,
+  models, beam, boat, animals, rain, lightning, audio, ui,
   cameraControls,
 ];
 

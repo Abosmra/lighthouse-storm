@@ -1,4 +1,4 @@
-// Person B — Storm switch and panel (guide step 8)
+// Person B — Storm switch and panel (guide step 7)
 // Uses: lil-gui. Moves world.storm smoothly toward a target.
 import * as THREE from 'three';
 import { world } from '../world.js';

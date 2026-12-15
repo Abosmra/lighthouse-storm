@@ -9,4 +9,5 @@ export const world = {
   getIslandHeight: (x, z) => 0,              // Replaced by island.js (A). Used to place models (B).
   lampPosition: new THREE.Vector3(),         // Set by models.js (B). Used by beam.js (A).
   flashLight: null,                          // Set by lights.js (A). Flashed by lightning.js (B).
+  firePosition: new THREE.Vector3(),         // Set by fire.js (A). Used for the fire sound in audio.js (B).
 };

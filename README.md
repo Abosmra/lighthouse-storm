@@ -13,8 +13,8 @@ npm run dev
 
 | Folder / file | Owner |
 | --- | --- |
-| `src/environment/` (sky, water, lights, island, grass, beam, camera) | Person A |
-| `src/life/` (models, boat, animals, rain, lightning, fire, audio, ui) | Person B |
+| `src/environment/` (sky, water, lights, island, grass, beam, camera, fire) | Person A |
+| `src/life/` (models, boat, animals, rain, lightning, audio, ui) | Person B |
 | `src/main.js`, `src/world.js` | Shared: tell the other person before changing |
 
 Every module exports `init(scene, camera, renderer)` and `update(dt, time)`. `main.js` calls them all.

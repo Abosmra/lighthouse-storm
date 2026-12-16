@@ -1,15 +1,30 @@
 // Mohamed — Camera controls (guide step 8)
-// Uses: PointerLockControls from 'three/addons/controls/PointerLockControls.js'. WASD + mouse look like an fps game.
+// Uses: PointerLockControls from 'three/addons/controls/PointerLockControls.js'. WASD + mouse look, walk or fly like minecraft.
 import * as THREE from "three";
 import { world } from "../world.js";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 
 let controls, savedCamera;
 
-const speed = 40; // units per second
-const fastSpeed = 120; // when holding shift
-const minHeight = 3; // how close the camera can get to the water or the ground
-const maxDistance = 800; // cant fly too far from the island
+// fly mode
+const flySpeed = 40; // units per second
+const flyFastSpeed = 120; // when holding shift
+const minHeight = 3; // how close u can fly to the water or the ground
+
+// walk mode
+const walkSpeed = 12;
+const walkFastSpeed = 24; // sprint with shift
+const eyeHeight = 2; // how tall u are
+const gravity = 40; // how fast u fall
+const jumpSpeed = 14; // how high u jump
+
+const maxDistance = 800; // cant go too far from the island
+const doubleTapTime = 300; // ms between 2 space presses to count as a double tap
+
+let flying = true; // start in fly mode cuz we start up in the air
+let fallSpeed = 0; // how fast u r going up/down rn (walk mode only)
+let onGround = false;
+let lastSpaceTime = 0;
 
 // which keys are pressed rn
 let keys = {};
@@ -31,6 +46,18 @@ export function init(scene, camera, renderer) {
   // remember which keys are down
   window.addEventListener("keydown", (e) => {
     keys[e.code] = true;
+
+    // space twice fast = switch between fly and walk (holding space doesnt count)
+    if (e.code === "Space" && !e.repeat) {
+      let now = performance.now();
+      if (now - lastSpaceTime < doubleTapTime) {
+        flying = !flying;
+        fallSpeed = 0;
+        lastSpaceTime = 0; // so a 3rd tap doesnt switch back straight away
+      } else {
+        lastSpaceTime = now;
+      }
+    }
   });
   window.addEventListener("keyup", (e) => {
     keys[e.code] = false;
@@ -41,28 +68,58 @@ export function update(dt, time) {
   // only move while the mouse is locked, so typing elsewhere doesnt move u
   if (!controls.isLocked) return;
 
-  let move = keys["ShiftLeft"] ? fastSpeed : speed;
-  let step = move * dt; // dt so it moves the same on diffrent fps
+  let step;
+  if (flying) {
+    step = (keys["ShiftLeft"] ? flyFastSpeed : flySpeed) * dt;
+  } else {
+    step = (keys["ShiftLeft"] ? walkFastSpeed : walkSpeed) * dt;
+  }
 
+  // wasd, always flat along the ground (looking up doesnt make u go up)
   if (keys["KeyW"]) controls.moveForward(step);
   if (keys["KeyS"]) controls.moveForward(-step);
   if (keys["KeyD"]) controls.moveRight(step);
   if (keys["KeyA"]) controls.moveRight(-step);
-  if (keys["Space"]) savedCamera.position.y += step; // up
-  if (keys["KeyC"]) savedCamera.position.y -= step; // down
 
-  // cant go under the water or into the island
+  // cant go too far
   let x = savedCamera.position.x;
   let z = savedCamera.position.z;
-  let ground = Math.max(0, world.getIslandHeight(x, z));
-  if (savedCamera.position.y < ground + minHeight) {
-    savedCamera.position.y = ground + minHeight; // push it back up
-  }
-
-  // cant fly off forever
   let flat = Math.sqrt(x * x + z * z);
   if (flat > maxDistance) {
-    savedCamera.position.x = (x / flat) * maxDistance;
-    savedCamera.position.z = (z / flat) * maxDistance;
+    x = (x / flat) * maxDistance;
+    z = (z / flat) * maxDistance;
+    savedCamera.position.x = x;
+    savedCamera.position.z = z;
+  }
+
+  // the ground right under u (the water counts as ground, height 0)
+  let ground = Math.max(0, world.getIslandHeight(x, z));
+
+  if (flying) {
+    // space up, c down
+    if (keys["Space"]) savedCamera.position.y += step;
+    if (keys["KeyC"]) savedCamera.position.y -= step;
+
+    // cant fly into the island or the water
+    if (savedCamera.position.y < ground + minHeight) {
+      savedCamera.position.y = ground + minHeight;
+    }
+  } else {
+    // jump, only if ur standing on something
+    if (keys["Space"] && onGround) {
+      fallSpeed = jumpSpeed;
+      onGround = false;
+    }
+
+    // gravity pulls u down a bit more every frame
+    fallSpeed -= gravity * dt;
+    savedCamera.position.y += fallSpeed * dt;
+
+    // landed: stand on the ground
+    if (savedCamera.position.y <= ground + eyeHeight) {
+      savedCamera.position.y = ground + eyeHeight;
+      fallSpeed = 0;
+      onGround = true;
+    }
   }
 }

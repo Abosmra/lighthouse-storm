@@ -50,7 +50,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.setSize(window.innerWidth, window.innerHeight);
 
-document.body.appendChild(renderer.domElement);
+document.getElementById("app").appendChild(renderer.domElement); // inside #app so the mouse reaches the canvas
 
 scene = new THREE.Scene();
 //scene.background = new THREE.Color("orange"); was used for testing, but now we have a skybox

@@ -41,9 +41,9 @@ export function init(scene, camera, renderer) {
   let positions = geometry.attributes.position;
   let colors = [];
 
-  let sand = new THREE.Color(0xc2b280);
-  let grass = new THREE.Color(0x4f7942);
-  let rock = new THREE.Color(0x7a7a7a);
+  let sand = new THREE.Color("tan");
+  let grass = new THREE.Color("darkolivegreen");
+  let rock = new THREE.Color("gray");
 
   // move every point up to its height and pick its colour
   for (let i = 0; i < positions.count; i++) {

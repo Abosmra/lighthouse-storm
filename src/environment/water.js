@@ -7,8 +7,8 @@ import { Water } from "three/addons/objects/Water.js";
 const { lerp } = THREE.MathUtils;
 
 // calm vs storm colours
-const calmColor = new THREE.Color(0x001e0f); // dark sea green
-const stormColor = new THREE.Color(0x0b1418); // almost black grey
+const calmColor = new THREE.Color("darkslategray");
+const stormColor = new THREE.Color("black");
 
 let water, uniforms;
 
@@ -20,7 +20,7 @@ export function init(scene, camera, renderer) {
   water = new Water(new THREE.PlaneGeometry(10000, 10000), {
     waterNormals: normals,
     sunDirection: world.sunDirection, // same object as the sky's sun, so el reflection stays m3aha
-    sunColor: 0xffd9a8, // warm sunset light
+    sunColor: "navajowhite", // warm sunset light
     waterColor: calmColor.clone(),
     distortionScale: 3,
     fog: true, // for the fog in step 4

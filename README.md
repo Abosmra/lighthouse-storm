@@ -65,3 +65,5 @@ List every model, texture and sound here with its author and licence.
 
 | Asset | Author | Licence | Link |
 | --- | --- | --- | --- |
+| Tab icon (lighthouse) | Icons8 | Free with link credit | [Lighthouse icon by Icons8](https://icons8.com/icon/69214/lighthouse) |
+| Water normal map (`waternormals.jpg`) | three.js authors | MIT | [three.js examples/textures](https://github.com/mrdoob/three.js/tree/dev/examples/textures) |

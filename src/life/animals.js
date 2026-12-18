@@ -31,11 +31,28 @@ async function loadAnimatedModel(path){
 
 let stork = null;
 let storkAction = null;
+let shark = null;
+let sharkAction = null;
 
 export async function init(scene, camera, renderer) {
 
-  const {model, animations: storkAnim, mixer: storkMixer} = await loadAnimatedModel('./models/Stork.glb');
-  stork = model;
+  const {model: sharkModel, animations: sharkAnim, mixer: sharkMixer} = await loadAnimatedModel('./models/Shark.glb');
+  shark = sharkModel;
+
+  //shark.position.set(120,0,120);
+  shark.scale.setScalar(1);
+
+  const clip1 = THREE.AnimationClip.findByName(sharkAnim, 'Armature|Swim');
+
+  if(clip1 && sharkMixer){
+    sharkAction = sharkMixer.clipAction(clip1);
+    sharkAction.timeScale = 0.8;
+    sharkAction.play();
+  }
+  scene.add(shark);
+
+  const {model: storkModel, animations: storkAnim, mixer: storkMixer} = await loadAnimatedModel('./models/Stork.glb');
+  stork = storkModel;
 
   stork.position.set(50, 110, 4);
   stork.scale.setScalar(0.06);
@@ -44,7 +61,6 @@ export async function init(scene, camera, renderer) {
 
   if (clip && storkMixer) {
     storkAction = storkMixer.clipAction(clip);
-    storkAction.timeScale = 0.6;
     storkAction.play();
   }
   scene.add(stork);
@@ -55,6 +71,25 @@ export function update(dt, time) {
 
   for (const mixer of mixers){
     mixer.update(dt);
+  }
+
+  if(shark){
+    const radius = 180;
+    const speed = 0.05;
+    const angle = time * speed + Math.PI;
+
+    const x = Math.cos(angle) * radius;
+    const z = Math.sin(angle) * radius;
+    const y = 0
+
+    shark.position.set(x,y,z);
+
+    const nextAngle = angle +0.05;
+    shark.lookAt(
+      Math.cos(nextAngle) * radius,
+      y,
+      Math.sin(nextAngle) * radius
+    );
   }
 
   if(stork){

@@ -23,7 +23,7 @@ export function init(scene, camera, renderer) {
   sun.shadow.camera.left = -150;
   sun.shadow.camera.right = 150;
   sun.shadow.camera.top = 150;
-  sun.shadow.camera.bottom = -150;
+  sun.shadow.camera.bottom = -10;
   sun.shadow.camera.near = 1;
   sun.shadow.camera.far = 600;
   sun.shadow.mapSize.set(2048, 2048); // bigger = sharper shadows

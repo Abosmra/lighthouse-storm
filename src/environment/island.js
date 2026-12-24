@@ -1,5 +1,5 @@
 // Mohamed — Island (guide step 5)
-// Uses: GLTFLoader, Raycaster, public/models/Island.glb. Writes world.getIslandHeight.
+// Uses: GLTFLoader, Raycaster, public/models/Island.glb + Rock1-3.glb. Writes world.getIslandHeight.
 import * as THREE from "three";
 import { world } from "../world.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -41,6 +41,35 @@ export async function init(scene, camera, renderer) {
   island.updateMatrixWorld(true); // the ray needs the new position now, not next frame
 
   world.getIslandHeight = getIslandHeight;
+
+  // shwayet rocks on the right side of the island
+  await addRock(scene, "Rock1", 88, 38, 5);
+  await addRock(scene, "Rock2", 76, 50, 3);
+  await addRock(scene, "Rock3", 91, 54, 2);
+  await addRock(scene, "Rock1", 80, 62, 1.5);
+
+  // w kaman 2 on the left side
+  await addRock(scene, "Rock3", -52, 12, 4);
+  await addRock(scene, "Rock2", -44, 24, 2);
+}
+
+// loads one rock and puts it on the ground at x, z
+async function addRock(scene, name, x, z, size) {
+  let gltf = await new GLTFLoader().loadAsync("./models/" + name + ".glb");
+  let rock = gltf.scene;
+
+  rock.traverse((child) => {
+    if (child.isMesh) {
+      child.castShadow = true;
+      child.receiveShadow = true;
+      child.material.metalness = 0; // rocks arent metal, it made them black
+      child.material.color.setScalar(2.5); // brighter
+    }
+  });
+
+  rock.scale.setScalar(size);
+  rock.position.set(x, getIslandHeight(x, z) - size * 0.3, z); // sink it a bit so it doesnt float
+  scene.add(rock);
 }
 
 export function update(dt, time) {

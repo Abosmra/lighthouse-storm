@@ -71,3 +71,4 @@ List every model, texture and sound here with its author and licence.
 | Island (`Island.glb`) | Poly by Google | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Island on Poly Pizza](https://poly.pizza/m/fG9iP5afr7U) |
 | Campfire (`Campfire.glb`) | Quaternius | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Bonfire on Poly Pizza](https://poly.pizza/m/Azj9hJwwwG) |
 | Tent (`Tent.glb`, only the tent taken from the collection) | Alex Safayan | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Camping Asset Collection on Poly Pizza](https://poly.pizza/m/3nj59_uuCbM) |
+| Torch (`Torch.glb`) | CircuitZ | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Torch 1 on Poly Pizza](https://poly.pizza/m/n3s9dem6kZ) |

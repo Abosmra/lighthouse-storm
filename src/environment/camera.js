@@ -92,8 +92,8 @@ export function update(dt, time) {
     savedCamera.position.z = z;
   }
 
-  // the ground right under u (the water counts as ground, height 0)
-  let ground = Math.max(0, world.getIslandHeight(x, z));
+  // the ground right under u (the waves count as ground too)
+  let ground = Math.max(world.getWaveHeight(x, z, time), world.getIslandHeight(x, z));
 
   if (flying) {
     // space up, c down

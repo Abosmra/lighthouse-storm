@@ -49,4 +49,5 @@ export function init(scene, camera, renderer) {
 
 export function update(dt, time) {
   beam.rotation.y = time * spinSpeed;
+  beam.material.opacity = THREE.MathUtils.lerp(1, 2.5, world.storm); // stronger in the storm
 }

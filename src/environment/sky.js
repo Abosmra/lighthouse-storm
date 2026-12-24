@@ -105,6 +105,7 @@ export function update(dt, time) {
 function spinWheel(time) {
   wheel.rotation.z = (time / dayLength) * Math.PI * 2 + Math.PI / 4; // + pi/4 = start in the morning
   stars.rotation.z = wheel.rotation.z / 10; // el nogoom 10x slower
+  moon.rotation.y = time * 0.1; // el amar spins slowly around itself, about 1 min for a full turn
 
   // where did they end up
   sun.getWorldPosition(world.sunDirection).normalize();

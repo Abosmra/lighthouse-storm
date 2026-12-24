@@ -13,8 +13,8 @@ npm run dev
 
 | Folder / file | Owner |
 | --- | --- |
-| `src/environment/` (sky, water, lights, island, grass, beam, camera, fire) | Mohamed (@Abosmra) |
-| `src/life/` (models, boat, animals, rain, lightning, audio, ui) | Zeyad (@Abdelmageeed) |
+| `src/environment/` (sky, water, lights, island, beam, camera) | Mohamed (@Abosmra) |
+| `src/life/` (models, boat, animals, rain, lightning, audio, ui), plus `fire.js` and `grass.js` in `src/environment/` | Zeyad (@Abdelmageeed) |
 | `src/main.js`, `src/world.js` | Shared: tell the other person before changing |
 
 Every module exports `init(scene, camera, renderer)` and `update(dt, time)`. `main.js` calls them all.
@@ -69,3 +69,5 @@ List every model, texture and sound here with its author and licence.
 | Water normal map (`waternormals.jpg`) | three.js authors | MIT | [three.js examples/textures](https://github.com/mrdoob/three.js/tree/dev/examples/textures) |
 | Moon (`moon.jpg`) | three.js authors | MIT | [three.js examples/textures/planets](https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets) |
 | Island (`Island.glb`) | Poly by Google | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Island on Poly Pizza](https://poly.pizza/m/fG9iP5afr7U) |
+| Campfire (`Campfire.glb`) | Quaternius | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Bonfire on Poly Pizza](https://poly.pizza/m/Azj9hJwwwG) |
+| Tent (`Tent.glb`, only the tent taken from the collection) | Alex Safayan | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Camping Asset Collection on Poly Pizza](https://poly.pizza/m/3nj59_uuCbM) |

@@ -22,21 +22,30 @@ async function loadModel(path){
 export async function init(scene, camera, renderer) {
 
   //load the models using the written function
+  const dock = await loadModel('./models/Dock.glb');
   const lightHouse = await loadModel('./models/Light House.glb');
 
   //add models to scene
+  scene.add(dock);
   scene.add(lightHouse);
 
   //change position
-  const x = 10;
-  const z = 6;
-  lightHouse.position.set(x, world.getIslandHeight(x, z) - 2, z); // -2 so the whole base touches the ground
+  dock.position.set(30, world.getIslandHeight(30,105), 105);
+
+  lightHouse.position.set(10, world.getIslandHeight(10, 6) - 2, 6);
 
   //change size
+
   lightHouse.scale.setScalar(7);
 
   //rotate (x,y,z)
   lightHouse.rotation.set(0,0,0);
+
+  lightHouse.traverse((child) => {
+  if (child.isMesh) {
+    child.material.metalness = 0;
+  }
+});
 
   //point the front
   //lightHouse.lookAt(0,0,0);

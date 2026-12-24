@@ -1,80 +1,44 @@
-// Mohamed — Island terrain (guide step 5)
-// Uses: PlaneGeometry, SimplexNoise from three/addons, vertex colours. Writes world.getIslandHeight.
+// Mohamed — Island (guide step 5)
+// Uses: GLTFLoader, Raycaster, public/models/Island.glb. Writes world.getIslandHeight.
 import * as THREE from "three";
 import { world } from "../world.js";
-import { SimplexNoise } from "three/addons/math/SimplexNoise.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-const noise = new SimplexNoise();
+const islandScale = 5; // el model so8ayar, make it bigger
+const islandY = 14; // lift it so the grass is above the water and the edges are under it
+const seaFloor = -10; // the height when there is no island under u
 
-const islandSize = 400; // el plane kolo
-const islandRadius = 120; // how far the land goes before it sinks into the sea
-const maxHeight = 25;
+let island;
+const raycaster = new THREE.Raycaster();
+const down = new THREE.Vector3(0, -1, 0);
 
 // the height at any x, z. zeyad uses this too to put stuff on the ground
 function getIslandHeight(x, z) {
-  // 0 in the middle, 1 at the edge of the island
-  let distance = Math.sqrt(x * x + z * z) / islandRadius;
+  // shoot a ray down and see where it hits the island.
+  // start just above the grass, so it starts under the palm leaves and doesnt hit them
+  raycaster.set(new THREE.Vector3(x, islandY, z), down);
+  let hits = raycaster.intersectObject(island);
 
-  // high in the middle, goes down to the sea at the edge
-  let height = maxHeight * (1 - distance * distance);
-
-  // bumps so it doesnt look like a perfect hill
-  height += noise.noise(x * 0.02, z * 0.02) * 8; // big bumps
-  height += noise.noise(x * 0.08, z * 0.08) * 2; // small bumps
-
-  // cliff on the sunset side (-z) for el lighthouse
-  let cliff = THREE.MathUtils.smoothstep(-z, 30, 70);
-  if (height > 0) {
-    height = height * (1 + cliff * 1.2);
-  }
-
-  // flat sea floor under the water
-  if (height < -10) height = -10;
-
-  return height;
+  if (hits.length === 0) return seaFloor; // missed, so its the sea
+  return hits[0].point.y; // the first hit is the ground
 }
 
-export function init(scene, camera, renderer) {
-  let geometry = new THREE.PlaneGeometry(islandSize, islandSize, 256, 256);
-  geometry.rotateX(-Math.PI / 2); // lay it flat so the points are x, z
+export async function init(scene, camera, renderer) {
+  let gltf = await new GLTFLoader().loadAsync("./models/Island.glb");
+  island = gltf.scene;
 
-  let positions = geometry.attributes.position;
-  let colors = [];
+  island.scale.setScalar(islandScale);
+  island.position.set(24, islandY, 18); // the model isnt centered, so move it to the middle
 
-  let sand = new THREE.Color("tan");
-  let grass = new THREE.Color("darkolivegreen");
-  let rock = new THREE.Color("gray");
-
-  // move every point up to its height and pick its colour
-  for (let i = 0; i < positions.count; i++) {
-    let x = positions.getX(i);
-    let z = positions.getZ(i);
-    let y = getIslandHeight(x, z);
-    positions.setY(i, y);
-
-    let color;
-    if (y < 1.5) {
-      color = sand; // near the water
-    } else if (y < 18 && z > -40) {
-      color = grass; // higher up
-    } else {
-      color = rock; // top + the cliff
+  island.traverse((child) => {
+    if (child.isMesh) {
+      child.castShadow = true;
+      child.receiveShadow = true;
+      child.material.side = THREE.DoubleSide; // the leaves are flat, so draw them from below too
     }
-    colors.push(color.r, color.g, color.b);
-  }
-
-  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
-  geometry.computeVertexNormals(); // so the light knows which way each part faces
-
-  let material = new THREE.MeshStandardMaterial({
-    vertexColors: true,
-    roughness: 0.9,
   });
-
-  let island = new THREE.Mesh(geometry, material);
-  island.receiveShadow = true;
-  island.castShadow = true;
   scene.add(island);
+  island.updateMatrixWorld(true); // the ray needs the new position now, not next frame
 
   world.getIslandHeight = getIslandHeight;
 }

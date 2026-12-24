@@ -30,7 +30,7 @@ export async function init(scene, camera, renderer) {
   //change position
   const x = 10;
   const z = 6;
-  lightHouse.position.set(x, world.getIslandHeight(x, z), z);
+  lightHouse.position.set(x, world.getIslandHeight(x, z) - 2, z); // -2 so the whole base touches the ground
 
   //change size
   lightHouse.scale.setScalar(7);

@@ -2,13 +2,18 @@
 // Uses: Water from 'three/addons/objects/Water.js', public/textures/waternormals.jpg. Writes world.getWaveHeight.
 import * as THREE from "three";
 import { world } from "../world.js";
+import { lightDirection } from "./sky.js";
 import { Water } from "three/addons/objects/Water.js";
 
-const { lerp } = THREE.MathUtils;
+const { lerp, smoothstep } = THREE.MathUtils;
 
 // calm vs storm colours
 const calmColor = new THREE.Color("darkslategray");
 const stormColor = new THREE.Color("black");
+
+// sun vs moon reflection colours
+const sunColor = new THREE.Color("cornsilk");
+const moonColor = new THREE.Color(0.08, 0.09, 0.12); // dim gray
 
 let water, uniforms;
 
@@ -19,8 +24,7 @@ export function init(scene, camera, renderer) {
 
   water = new Water(new THREE.PlaneGeometry(10000, 10000), {
     waterNormals: normals,
-    sunDirection: world.sunDirection, // same object as the sky's sun, so el reflection stays m3aha
-    sunColor: "navajowhite", // warm sunset light
+    sunDirection: lightDirection, // same object as in sky.js, so el reflection follows the sun and the moon
     waterColor: calmColor.clone(),
     distortionScale: 3,
     fog: true, // for the fog in step 4
@@ -47,4 +51,7 @@ export function update(dt, time) {
   // lerp(calm, storm, world.storm)
   uniforms.distortionScale.value = lerp(3, 8, world.storm);
   uniforms.waterColor.value.lerpColors(calmColor, stormColor, world.storm);
+
+  // el shams or el amar
+  uniforms.sunColor.value.lerpColors(moonColor, sunColor, smoothstep(world.sunDirection.y, -0.1, 0.1));
 }

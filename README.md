@@ -67,4 +67,5 @@ List every model, texture and sound here with its author and licence.
 | --- | --- | --- | --- |
 | Tab icon (lighthouse) | Icons8 | Free with link credit | [Lighthouse icon by Icons8](https://icons8.com/icon/69214/lighthouse) |
 | Water normal map (`waternormals.jpg`) | three.js authors | MIT | [three.js examples/textures](https://github.com/mrdoob/three.js/tree/dev/examples/textures) |
+| Moon (`moon.jpg`) | three.js authors | MIT | [three.js examples/textures/planets](https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets) |
 | Island (`Island.glb`) | Poly by Google | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Island on Poly Pizza](https://poly.pizza/m/fG9iP5afr7U) |

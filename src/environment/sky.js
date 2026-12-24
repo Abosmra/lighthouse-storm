@@ -11,7 +11,7 @@ const dayLength = 60; // seconds for a full day + night
 export const nightColor = new THREE.Color(0.003, 0.004, 0.01); // almost black, a tiny bit blue
 export const lightDirection = new THREE.Vector3(); // the sun in the day, the moon at night
 
-let scene, renderer, sky, skySettings, wheel, sun, moon;
+let scene, renderer, sky, skySettings, wheel, sun, moon, stars;
 let generator, skyScene, photo;
 let photoTimer = 0;
 
@@ -51,6 +51,24 @@ export function init(mainScene, camera, mainRenderer) {
   moon.position.x = -3000;
   wheel.add(moon);
 
+  // el nogoom, 1500 dots in random directions, all far away = a big sphere of stars around us
+  const dots = [];
+  for (let i = 0; i < 1500; i++) {
+    dots.push(new THREE.Vector3().randomDirection().multiplyScalar(4000));
+  }
+  stars = new THREE.Points(
+    new THREE.BufferGeometry().setFromPoints(dots),
+    new THREE.PointsMaterial({
+      size: 2, // in pixels
+      sizeAttenuation: false, // same size even tho they r far
+      transparent: true, // so we can fade them
+      depthWrite: false,
+      fog: false,
+      toneMapped: false,
+    }),
+  );
+  scene.add(stars); // not on the wheel, they have their own speed
+
   generator = new THREE.PMREMGenerator(renderer);
   skyScene = new THREE.Scene();
   spinWheel(0);
@@ -67,6 +85,8 @@ export function update(dt, time) {
   // brightness, lower = darker
   renderer.toneMappingExposure = lerp(0.5, 0.2, day) * lerp(1, 0.25, world.storm);
   scene.background.copy(nightColor).multiplyScalar(night);
+  stars.material.opacity = night * (1 - world.storm); // only at night, and the storm clouds hide them
+  stars.visible = stars.material.opacity > 0; // dont draw them at all in the day
 
   // el clouds move, and get thicker in the storm
   skySettings.time.value = time;
@@ -84,6 +104,7 @@ export function update(dt, time) {
 // spin the wheel, the sun and moon move with it
 function spinWheel(time) {
   wheel.rotation.z = (time / dayLength) * Math.PI * 2 + Math.PI / 4; // + pi/4 = start in the morning
+  stars.rotation.z = wheel.rotation.z / 10; // el nogoom 10x slower
 
   // where did they end up
   sun.getWorldPosition(world.sunDirection).normalize();

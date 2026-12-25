@@ -16,6 +16,7 @@ async function loadModel(path){
       child.receiveShadow = true;
     }
   });
+
   return model;
 }
 
@@ -41,6 +42,9 @@ export async function init(scene, camera, renderer) {
   //rotate (x,y,z)
   lightHouse.rotation.set(0,0,0);
 
+  dock.updateMatrixWorld(true);
+  world.walkables.push(dock);
+
   lightHouse.traverse((child) => {
   if (child.isMesh) {
     child.material.metalness = 0;
@@ -51,15 +55,16 @@ export async function init(scene, camera, renderer) {
   //lightHouse.lookAt(0,0,0);
 
   //find the dimensions of the model box
-  const box = new THREE.Box3().setFromObject(lightHouse);
-  const size = box.getSize(new THREE.Vector3());
+  const LHbox = new THREE.Box3().setFromObject(lightHouse);
+  world.colliders.push(LHbox);
+  const size = LHbox.getSize(new THREE.Vector3());
   console.log('size (W,H,D): ', size);
-  console.log('Bottom y: ', box.min.y,' Top y: ', box.max.y);
+  console.log('Bottom y: ', LHbox.min.y,' Top y: ', LHbox.max.y);
 
   //set the position of the beam
   world.lampPosition.set(
     lightHouse.position.x,
-    box.max.y - 0.5,
+    LHbox.max.y - 0.5,
     lightHouse.position.z
   )
 }

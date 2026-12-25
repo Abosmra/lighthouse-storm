@@ -28,6 +28,47 @@ let lastSpaceTime = 0;
 
 // which keys are pressed rn
 let keys = {};
+//zeyad adding a sphere around the camera
+const playerRadius = 1.5;
+const closest = new THREE.Vector3();
+const push = new THREE.Vector3();
+const raycaster = new THREE.Raycaster();
+const down = new THREE.Vector3(0, -1, 0);
+const rayOrigin = new THREE.Vector3();
+
+function pushOutOfColliders(pos){
+  for (const box of world.colliders){
+    if (pos.y - eyeHeight >= box.max.y || pos.y + 0.5 <= box.min.y) continue;
+    box.clampPoint(pos,closest);
+    push.subVectors(pos, closest);
+    push.y = 0;
+    const dist = push.length();
+
+    if(dist > 0 && dist < playerRadius){
+      push.multiplyScalar((playerRadius - dist) / dist);
+      pos.add(push);
+    }else if (dist === 0){
+      const dxMin = Math.abs(pos.x - box.min.x);
+      const dxMax = Math.abs(box.max.x - pos.x);
+      const dzMin = Math.abs(pos.z - box.min.z);
+      const dzMax = Math.abs(box.max.z - pos.z);
+      const minD = Math.min(dxMin, dxMax, dzMin, dzMax);
+      if (minD === dxMin) pos.x = box.min.x - playerRadius;
+      else if (minD === dxMax) pos.x = box.max.x + playerRadius;
+      else if (minD === dzMin) pos.z = box.min.z - playerRadius;
+      else pos.z = box.max.z + playerRadius;
+    }
+  }
+}
+
+function getWalkableHeight(x, y, z) {
+  if (world.walkables.length === 0) return -Infinity;
+  rayOrigin.set(x, y + 1, z); // start near head height so it hits planks below
+  raycaster.set(rayOrigin, down);
+  const hits = raycaster.intersectObjects(world.walkables, true);
+  return hits.length > 0 ? hits[0].point.y : -Infinity;
+}
+/////
 
 export function init(scene, camera, renderer) {
   savedCamera = camera;
@@ -75,11 +116,14 @@ export function update(dt, time) {
     step = (keys["ShiftLeft"] ? walkFastSpeed : walkSpeed) * dt;
   }
 
+
   // wasd, always flat along the ground (looking up doesnt make u go up)
   if (keys["KeyW"]) controls.moveForward(step);
   if (keys["KeyS"]) controls.moveForward(-step);
   if (keys["KeyD"]) controls.moveRight(step);
   if (keys["KeyA"]) controls.moveRight(-step);
+
+  pushOutOfColliders(savedCamera.position);
 
   // cant go too far
   let x = savedCamera.position.x;
@@ -93,7 +137,10 @@ export function update(dt, time) {
   }
 
   // the ground right under u (the waves count as ground too)
-  let ground = Math.max(world.getWaveHeight(x, z, time), world.getIslandHeight(x, z));
+  let ground = Math.max(world.getWaveHeight(x, z, time),
+  world.getIslandHeight(x, z),
+  getWalkableHeight(x,savedCamera.position.y,z),
+  );
 
   if (flying) {
     // space up, c down

@@ -27,6 +27,9 @@ export async function init(scene, camera, renderer) {
   scene.add(boat1);
   boat1.position.set(30,1, 120);
   boat1.scale.setScalar(0.01);
+
+  boat1.updateMatrixWorld(true);
+  world.walkables.push(boat1);
 }
 
 export function update(dt, time) {

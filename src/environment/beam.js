@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { world } from "../world.js";
 
 const beamLength = 8000; // so long u never see the end
-const beamRadius = 350; // how wide it is at the far end
+const beamRadius = 700; // how wide it is at the far end
 // lampPosition is at the roof tip and a bit off the middle of the tower, this moves it to the center of the glass
 const lampOffset = new THREE.Vector3(-12.35, -17.2, -1.75);
 const fadeDistance = 150; // opacity is half after this much, bigger = fades slower

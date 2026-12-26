@@ -1,58 +1,15 @@
 // Zeyad — Static models (guide step 1)
-// Uses: GLTFLoader, LoadingManager, public/models/*.glb. Writes world.lampPosition.
+// Uses: loadModel, public/models/*.glb. Writes world.lampPosition.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { world } from '../world.js';
-
-const loader = new GLTFLoader();
-
-async function loadModel(path){
-  const gltf = await loader.loadAsync(path);
-  const model = gltf.scene;
-
-  model.traverse((child) =>{
-    if(child.isMesh){
-      child.castShadow = true;
-      child.receiveShadow = true;
-    }
-  });
-
-  return model;
-}
+import { loadModel } from '../loadModel.js';
 
 export async function init(scene, camera, renderer) {
-
-  //load the models using the written function
-  const dock = await loadModel('./models/Dock.glb');
-  const lightHouse = await loadModel('./models/Light House.glb');
-
-  //add models to scene
-  scene.add(dock);
-  scene.add(lightHouse);
-
-  //change position
-  dock.position.set(30, world.getIslandHeight(30,105), 105);
-
-  lightHouse.position.set(10, world.getIslandHeight(10, 6) - 2, 6);
-
-  //change size
-
-  lightHouse.scale.setScalar(7);
-
-  //rotate (x,y,z)
-  lightHouse.rotation.set(0,0,0);
-
+  const dock = await loadModel('Dock', { scene, x: 30, z: 105 });
   dock.updateMatrixWorld(true);
   world.walkables.push(dock);
 
-  lightHouse.traverse((child) => {
-  if (child.isMesh) {
-    child.material.metalness = 0;
-  }
-});
-
-  //point the front
-  //lightHouse.lookAt(0,0,0);
+  const lightHouse = await loadModel('Light House', { scene, x: 10, z: 6, yOffset: -2, scale: 7 });
 
   //find the dimensions of the model box
   const LHbox = new THREE.Box3().setFromObject(lightHouse);

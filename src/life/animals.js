@@ -3,32 +3,10 @@
 
 import * as THREE from 'three';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { world } from '../world.js';
+import { loadModel } from '../loadModel.js';
 
-const loader = new GLTFLoader();
 const mixers = [];
-
-async function loadAnimatedModel(path, createMixer = true) {
-  const gltf = await loader.loadAsync(path);
-  const model = gltf.scene;
-
-  model.traverse((child) => {
-    if (child.isMesh) {
-      child.castShadow = true;
-      child.receiveShadow = true;
-    }
-  })
-
-  console.log(path, gltf.animations.map((clip) => clip.name))
-
-  let mixer = null;
-  if (createMixer && gltf.animations.length > 0) {
-    mixer = new THREE.AnimationMixer(model);
-    mixers.push(mixer);
-  }
-  return { model, animations: gltf.animations, mixer };
-}
 
 const storks = [];
 const sharks = [];
@@ -37,9 +15,8 @@ const sharks = [];
 ///////////////////////////////////
 export async function init(scene, camera, renderer) {
 
-  const { model: sharkModel, animations: sharkAnim } = await loadAnimatedModel('./models/Shark.glb', false);
-
-  const swimClip = THREE.AnimationClip.findByName(sharkAnim, 'Armature|Swim');
+  const sharkModel = await loadModel('Shark');
+  const swimClip = THREE.AnimationClip.findByName(sharkModel.animations, 'Armature|Swim');
 
   for (let i = 0; i < 6; i++) {
     const model = SkeletonUtils.clone(sharkModel);
@@ -68,8 +45,8 @@ export async function init(scene, camera, renderer) {
   }
 
 
-  const { model: storkModel, animations: storkAnim } = await loadAnimatedModel('./models/Stork.glb', false);
-  const flyClip = THREE.AnimationClip.findByName(storkAnim, 'storkFly_B');
+  const storkModel = await loadModel('Stork');
+  const flyClip = THREE.AnimationClip.findByName(storkModel.animations, 'storkFly_B');
 
   for (let i = 0; i < 10; i++) {
     const model = SkeletonUtils.clone(storkModel);

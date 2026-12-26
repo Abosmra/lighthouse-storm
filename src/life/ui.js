@@ -15,6 +15,7 @@ export function init(scene, camera, renderer) {
   gui.domElement.style.right = 'auto';
 
   gui.add(state, 'storm', 0, 1, 0.01).name('Storm');
+  gui.add(world, 'dayLength', 30, 24 * 60, 1).name('Day (s)');
 
   const controlsBox = document.createElement('div');
   controlsBox.style.cssText = [
@@ -32,11 +33,11 @@ export function init(scene, camera, renderer) {
 
   controlsBox.innerHTML = [
     '<div style="font-weight: 600; margin-bottom: 4px;">Camera Controls</div>',
-    '<div><b>Click</b> — Look around (<b>Esc</b> for slider)</div>',
-    '<div><b>W A S D</b> — Move</div>',
-    '<div><b>Space / C</b> — Up / Down (fly) · Jump (walk)</div>',
-    '<div><b>2× Space</b> — Toggle Fly / Walk</div>',
-    '<div><b>Shift</b> — Sprint</div>',
+    '<div><b>Click</b>: Look around (<b>Esc</b> for sliders)</div>',
+    '<div><b>W A S D</b>: Move</div>',
+    '<div><b>Space / C</b>: Up / Down (fly), Jump (walk)</div>',
+    '<div><b>2x Space</b>: Toggle Fly / Walk</div>',
+    '<div><b>Shift</b>: Sprint</div>',
   ].join('');
 
   document.body.appendChild(controlsBox);

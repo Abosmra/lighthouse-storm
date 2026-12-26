@@ -6,8 +6,6 @@ import { Sky } from "three/addons/objects/Sky.js";
 
 const { lerp, smoothstep } = THREE.MathUtils;
 
-const dayLength = 60; // seconds for a full day + night
-
 export const nightColor = new THREE.Color(0.003, 0.004, 0.01); // almost black, a tiny bit blue
 export const lightDirection = new THREE.Vector3(); // the sun in the day, the moon at night
 
@@ -21,7 +19,7 @@ export function init(mainScene, camera, mainRenderer) {
   scene.background = new THREE.Color("black");
   scene.environmentIntensity = 0.3; // the sky is very bright, use only some of its light
 
-  // el sama. additive = gets added on top of the background, so at night we see the dark blue
+  // el sama additive = gets added on top of the background, so at night we see the dark blue
   sky = new Sky();
   sky.scale.setScalar(10000);
   sky.material.transparent = true;
@@ -35,6 +33,7 @@ export function init(mainScene, camera, mainRenderer) {
   // a big invisible wheel around the island, the sun on one end and the moon on the other
   wheel = new THREE.Group();
   wheel.rotation.x = -Math.PI / 4; // tilt it, so they pass at 45 degrees and not right above us
+  wheel.rotation.z = Math.PI / 4; // start in the morning
   scene.add(wheel);
 
   sun = new THREE.Object3D(); // empty, the sky draws the sun glow for us
@@ -71,12 +70,12 @@ export function init(mainScene, camera, mainRenderer) {
 
   generator = new THREE.PMREMGenerator(renderer);
   skyScene = new THREE.Scene();
-  spinWheel(0);
+  spinWheel(0, 0);
   takePhoto();
 }
 
 export function update(dt, time) {
-  spinWheel(time);
+  spinWheel(dt, time);
 
   const sunY = world.sunDirection.y; // how high the sun is, less than 0 = night
   const day = smoothstep(sunY, 0, 0.5);
@@ -102,8 +101,8 @@ export function update(dt, time) {
 }
 
 // spin the wheel, the sun and moon move with it
-function spinWheel(time) {
-  wheel.rotation.z = (time / dayLength) * Math.PI * 2 + Math.PI / 4; // + pi/4 = start in the morning
+function spinWheel(dt, time) {
+  wheel.rotation.z += (dt / world.dayLength) * Math.PI * 2;
   stars.rotation.z = wheel.rotation.z / 10; // el nogoom 10x slower
   moon.rotation.y = time * 0.1; // el amar spins slowly around itself, about 1 min for a full turn
 

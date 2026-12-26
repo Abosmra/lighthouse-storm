@@ -13,7 +13,7 @@ import * as beam from "./environment/beam.js";
 import * as fire from "./environment/fire.js";
 import * as cameraControls from "./environment/camera.js";
 
-// Zeyad
+// Zeyarrr
 import * as models from "./life/models.js";
 import * as boat from "./life/boat.js";
 import * as animals from "./life/animals.js";
@@ -65,7 +65,7 @@ for (const m of modules) await m.init(scene, camera, renderer);
 const timer = new THREE.Timer();
 function loop() {
   timer.update();
-  const dt = timer.getDelta();
+  const dt = timer.getDelta(); //different fps without this will result in a faster game
   const time = timer.getElapsed();
   for (const m of modules) m.update(dt, time);
   // TODO (Mohamed, step 1): render the scene, and switch to renderer.setAnimationLoop.

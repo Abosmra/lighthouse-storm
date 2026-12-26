@@ -1,8 +1,7 @@
-// Zeyad — Fire (guide step 9)
+// Mohamed — Fire (guide step 9)
 // Uses: GLTFLoader, public/models/Campfire.glb + Tent.glb, glowing Sprites for the flame, flickering PointLight. Writes world.firePosition.
 import * as THREE from "three";
 import { world } from "../world.js";
-import { loadModel } from "../loadModel.js";
 
 const { lerp } = THREE.MathUtils;
 
@@ -10,14 +9,6 @@ const puffs = []; // the flame is just a lot of small glowing circles
 let flame, material, light;
 
 export async function init(scene, camera, renderer) {
-  // rotX: 0.1 leans a bit with the sand slope; the tents look at the fire
-  const campfire = await loadModel("Campfire", { scene, x: 30, z: 65, scale: 20, rotX: 0.1 });
-  const tent1 = await loadModel("Tent", { scene, x: 16, z: 69, scale: 5, rotX: 0.1, rotY: 1.8 });
-  const tent2 = await loadModel("Tent", { scene, x: 46, z: 61, scale: 5, rotX: 0.1, rotY: -1.3 });
-  for (const model of [campfire, tent1, tent2]) {
-    world.colliders.push(new THREE.Box3().setFromObject(model));
-  }
-
   // the middle of the wood, the fire starts here
   world.firePosition.set(30, world.getIslandHeight(30, 65) + 0.5, 65);
 

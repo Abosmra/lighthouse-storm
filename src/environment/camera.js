@@ -137,9 +137,9 @@ export function update(dt, time) {
   }
 
   // the ground right under u (the waves count as ground too)
-  let ground = Math.max(world.getWaveHeight(x, z, time),
-  world.getIslandHeight(x, z),
-  getWalkableHeight(x,savedCamera.position.y,z),
+  let ground = Math.max(
+    world.getWaveHeight(x, z, time),
+    getWalkableHeight(x, savedCamera.position.y, z),
   );
 
   if (flying) {

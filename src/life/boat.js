@@ -11,8 +11,10 @@ export async function init(scene, camera, renderer) {
 }
 
 export function update(dt, time) {
-  
+
   if(boat1){
     boat1.position.set(30,world.getWaveHeight(30,120,time) + 1,120)
+    boat1.rotation.z = Math.sin(time * 1.8) * (0.04 + world.storm * 0.14);
+    boat1.rotation.x = Math.cos(time * 1.3) * (0.03 + world.storm * 0.1);
   }
 }

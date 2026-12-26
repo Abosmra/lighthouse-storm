@@ -11,6 +11,21 @@ const mixers = [];
 const storks = [];
 const sharks = [];
 
+function updateCirclers(list, time, bob = 0) {
+  for (const s of list) {
+    const angle = time * s.speed + s.offset;
+    const x = Math.cos(angle) * s.radius;
+    const z = Math.sin(angle) * s.radius;
+    const y = s.baseY + (bob ? Math.sin(time * 1.5 + s.offset) * bob : 0);
+
+    s.model.position.set(x, y, z);
+    const nextAngle = angle + Math.sign(s.speed) * 0.05;
+    s.model.lookAt(Math.cos(nextAngle) * s.radius, y, Math.sin(nextAngle) * s.radius);
+    if (s.action) s.action.timeScale = 0.4 + world.storm * 0.8;
+  }
+}
+
+
 //MAIN FUNCTION
 ///////////////////////////////////
 export async function init(scene, camera, renderer) {
@@ -75,52 +90,15 @@ export async function init(scene, camera, renderer) {
   }
 }
 
+
+
 export function update(dt, time) {
 
   for (const mixer of mixers) {
     mixer.update(dt);
   }
 
+  updateCirclers(sharks, time, 0);
+  updateCirclers(storks, time, 2);
 
-  for (const s of sharks) {
-
-    const angle = time * s.speed + s.offset;
-    const x = Math.cos(angle) * s.radius;
-    const z = Math.sin(angle) * s.radius;
-    const y = s.baseY;
-
-    s.model.position.set(x, y, z);
-
-    const nextAngle = angle + Math.sign(s.speed) * 0.05;
-    s.model.lookAt(
-      Math.cos(nextAngle) * s.radius,
-      y,
-      Math.sin(nextAngle) * s.radius
-    );
-
-    if (s.action) {
-      s.action.timeScale = 0.4 + world.storm * 0.8;
-    }
-  }
-
-  for (const s of storks) {
-
-    const angle = time * s.speed + s.offset;
-    const x = Math.cos(angle) * s.radius;
-    const z = Math.sin(angle) * s.radius;
-    const y = s.baseY + Math.sin(time * 1.5 + s.offset) * 2;
-
-    s.model.position.set(x, y, z);
-
-    const nextAngle = angle + Math.sign(s.speed) * 0.05;
-    s.model.lookAt(
-      Math.cos(nextAngle) * s.radius,
-      y,
-      Math.sin(nextAngle) * s.radius
-    );
-
-    if (s.action) {
-      s.action.timeScale = 0.4 + world.storm * 0.8;
-    }
-  }
 }

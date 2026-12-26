@@ -36,27 +36,43 @@ const raycaster = new THREE.Raycaster();
 const down = new THREE.Vector3(0, -1, 0);
 const rayOrigin = new THREE.Vector3();
 
-function pushOutOfColliders(pos){
-  for (const box of world.colliders){
-    if (pos.y - eyeHeight >= box.max.y || pos.y + 0.5 <= box.min.y) continue;
-    box.clampPoint(pos,closest);
+function pushOutOfColliders(pos) {
+
+  for (const box of world.colliders) {
+
+    const minY = box.isBox3 ? box.min.y : box.center.y - box.halfSize.y;
+    const maxY = box.isBox3 ? box.max.y : box.center.y + box.halfSize.y;
+
+    //condition means vertically clear of object
+    if (pos.y - eyeHeight >= maxY || pos.y + 0.5 <= minY) continue;
+
+    box.clampPoint(pos, closest);
     push.subVectors(pos, closest);
     push.y = 0;
     const dist = push.length();
 
-    if(dist > 0 && dist < playerRadius){
+    if (dist > 0 && dist < playerRadius) {
       push.multiplyScalar((playerRadius - dist) / dist);
       pos.add(push);
-    }else if (dist === 0){
-      const dxMin = Math.abs(pos.x - box.min.x);
-      const dxMax = Math.abs(box.max.x - pos.x);
-      const dzMin = Math.abs(pos.z - box.min.z);
-      const dzMax = Math.abs(box.max.z - pos.z);
-      const minD = Math.min(dxMin, dxMax, dzMin, dzMax);
-      if (minD === dxMin) pos.x = box.min.x - playerRadius;
-      else if (minD === dxMax) pos.x = box.max.x + playerRadius;
-      else if (minD === dzMin) pos.z = box.min.z - playerRadius;
-      else pos.z = box.max.z + playerRadius;
+    } else if (dist === 0) {
+      if (box.isBox3) {
+        const dxMin = Math.abs(pos.x - box.min.x);
+        const dxMax = Math.abs(box.max.x - pos.x);
+        const dzMin = Math.abs(pos.z - box.min.z);
+        const dzMax = Math.abs(box.max.z - pos.z);
+        const minD = Math.min(dxMin, dxMax, dzMin, dzMax);
+        if (minD === dxMin) pos.x = box.min.x - playerRadius;
+        else if (minD === dxMax) pos.x = box.max.x + playerRadius;
+        else if (minD === dzMin) pos.z = box.min.z - playerRadius;
+        else pos.z = box.max.z + playerRadius;
+      }
+      else {
+        push.subVectors(pos, box.center);
+        push.y = 0;
+        if (push.lengthSq() === 0) push.set(1, 0, 0);
+        push.normalize().multiplyScalar(playerRadius);
+        pos.add(push);
+      }
     }
   }
 }
@@ -115,7 +131,6 @@ export function update(dt, time) {
   } else {
     step = (keys["ShiftLeft"] ? walkFastSpeed : walkSpeed) * dt;
   }
-
 
   // wasd, always flat along the ground (looking up doesnt make u go up)
   if (keys["KeyW"]) controls.moveForward(step);

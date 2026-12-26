@@ -78,6 +78,9 @@ async function addModel(scene, name, x, z, size, turn) {
       child.material.metalness = 0; // same as the rocks, nothing here is metal
     }
   });
+//add collision
+  const box = new THREE.Box3().setFromObject(model);
+  world.colliders.push(box);
   scene.add(model);
 }
 

@@ -61,7 +61,7 @@ export async function init(scene, camera, renderer) {
       action,
       radius: 180 + i * 10,
       speed: (0.05 + Math.random() * 0.07) * dir,
-      baseY: -1,
+      baseY: -1.5,
       offset: (i / 6) * Math.PI * 2
     })
     scene.add(model);

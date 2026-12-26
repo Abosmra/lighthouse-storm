@@ -69,6 +69,10 @@ async function addRock(scene, name, x, z, size) {
 
   rock.scale.setScalar(size);
   rock.position.set(x, getIslandHeight(x, z) - size * 0.3, z); // sink it a bit so it doesnt float
+
+  const box = new THREE.Box3().setFromObject(rock);
+  world.colliders.push(box);
+
   scene.add(rock);
 }
 

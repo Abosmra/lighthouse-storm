@@ -28,7 +28,7 @@ let lastSpaceTime = 0;
 
 // which keys are pressed rn
 let keys = {};
-//zeyad adding a sphere around the camera
+//zeyad adding a sphere around the camera for collision
 const playerRadius = 1.5;
 const closest = new THREE.Vector3();
 const push = new THREE.Vector3();

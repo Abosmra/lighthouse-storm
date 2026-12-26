@@ -57,9 +57,6 @@ export async function init(scene, camera, renderer) {
   //find the dimensions of the model box
   const LHbox = new THREE.Box3().setFromObject(lightHouse);
   world.colliders.push(LHbox);
-  const size = LHbox.getSize(new THREE.Vector3());
-  console.log('size (W,H,D): ', size);
-  console.log('Bottom y: ', LHbox.min.y,' Top y: ', LHbox.max.y);
 
   //set the position of the beam
   world.lampPosition.set(

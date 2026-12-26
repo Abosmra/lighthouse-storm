@@ -33,5 +33,8 @@ export async function init(scene, camera, renderer) {
 }
 
 export function update(dt, time) {
-  // TODO
+  
+  if(boat1){
+    boat1.position.set(30,world.getWaveHeight(30,120,time) + 1,120)
+  }
 }

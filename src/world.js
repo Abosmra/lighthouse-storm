@@ -4,6 +4,7 @@ import * as THREE from 'three';
 
 export const world = {
   storm: 0,                                  // 0 = calm sunset, 1 = full storm. Set by ui.js (Zeyad).
+  dayLength: 60,                             // seconds for a full day + night (30s to 24min). Set by ui.js.
   sunDirection: new THREE.Vector3(0, 1, 0),  // Set by sky.js (Mohamed).
   getWaveHeight: (x, z, t) => 0,             // Replaced by water.js (Mohamed). Used by boat.js (Zeyad).
   getIslandHeight: (x, z) => 0,              // Replaced by island.js (Mohamed). Used to place models (Zeyad).

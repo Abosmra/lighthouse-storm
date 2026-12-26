@@ -24,37 +24,15 @@ function getIslandHeight(x, z) {
 }
 
 export async function init(scene, camera, renderer) {
-  island = await loadModel("Island", { scene, x: 24, y: islandY, z: 18, scale: islandScale });
+  island = await loadModel("Island", { scene, x: 24, y: islandY, z: 18, scale: islandScale, walkable: true });
 
   island.traverse((child) => {
     if (child.isMesh) {
       child.material.side = THREE.DoubleSide; // the leaves are flat, so draw them from below too
     }
   });
-  island.updateMatrixWorld(true); // the ray needs the new position now, not next frame
 
   world.getIslandHeight = getIslandHeight;
-
-  // shwayet rocks on the right side of the island
-  await addRock(scene, "Rock1", 88, 38, 5);
-  await addRock(scene, "Rock2", 76, 50, 3);
-  await addRock(scene, "Rock3", 91, 54, 2);
-  await addRock(scene, "Rock1", 80, 62, 1.5);
-
-  // w kaman 2 on the left side
-  await addRock(scene, "Rock3", -52, 12, 4);
-  await addRock(scene, "Rock2", -44, 24, 2);
-}
-
-// loads one rock and puts it on the ground at x, z
-async function addRock(scene, name, x, z, size) {
-  const rock = await loadModel(name, { scene, x, z, yOffset: -size * 0.3, scale: size });
-  rock.traverse((child) => {
-    if (child.isMesh) {
-      child.material.color.setScalar(2.5); // brighter
-    }
-  });
-  world.colliders.push(new THREE.Box3().setFromObject(rock));
 }
 
 export function update(dt, time) {

@@ -1,5 +1,6 @@
 // Shared model loader for Mohamed and Zeyad.
 // Loads a .glb from public/models/, turns on shadows, and optionally places it in the scene.
+import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { world } from "./world.js";
 
@@ -17,6 +18,9 @@ export async function loadModel(name, options = {}) {
     rotY = 0,
     rotZ = 0,
     metalness = 0,
+    brightness = 1,
+    walkable = false,
+    collider = false,
   } = options;
 
   const gltf = await loader.loadAsync(`./models/${name}.glb`);
@@ -30,6 +34,9 @@ export async function loadModel(name, options = {}) {
       if (metalness !== null && child.material && "metalness" in child.material) {
         child.material.metalness = metalness;
       }
+      if (brightness !== 1 && child.material && child.material.color) {
+        child.material.color.setScalar(brightness);
+      }
     }
   });
 
@@ -42,5 +49,10 @@ export async function loadModel(name, options = {}) {
   }
 
   if (scene) scene.add(model);
+
+  if (walkable || collider) model.updateMatrixWorld(true);
+  if (walkable) world.walkables.push(model);
+  if (collider) world.colliders.push(new THREE.Box3().setFromObject(model));
+
   return model;
 }

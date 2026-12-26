@@ -2,7 +2,7 @@
 // Uses: GLTFLoader, Raycaster, public/models/Island.glb + Rock1-3.glb. Writes world.getIslandHeight.
 import * as THREE from "three";
 import { world } from "../world.js";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { loadModel } from "../loadModel.js";
 
 const islandScale = 5; // el model so8ayar, make it bigger
 const islandY = 14; // lift it so the grass is above the water and the edges are under it
@@ -24,20 +24,13 @@ function getIslandHeight(x, z) {
 }
 
 export async function init(scene, camera, renderer) {
-  let gltf = await new GLTFLoader().loadAsync("./models/Island.glb");
-  island = gltf.scene;
-
-  island.scale.setScalar(islandScale);
-  island.position.set(24, islandY, 18); // the model isnt centered, so move it to the middle
+  island = await loadModel("Island", { scene, x: 24, y: islandY, z: 18, scale: islandScale });
 
   island.traverse((child) => {
     if (child.isMesh) {
-      child.castShadow = true;
-      child.receiveShadow = true;
       child.material.side = THREE.DoubleSide; // the leaves are flat, so draw them from below too
     }
   });
-  scene.add(island);
   island.updateMatrixWorld(true); // the ray needs the new position now, not next frame
 
   world.getIslandHeight = getIslandHeight;
@@ -55,21 +48,12 @@ export async function init(scene, camera, renderer) {
 
 // loads one rock and puts it on the ground at x, z
 async function addRock(scene, name, x, z, size) {
-  let gltf = await new GLTFLoader().loadAsync("./models/" + name + ".glb");
-  let rock = gltf.scene;
-
+  const rock = await loadModel(name, { scene, x, z, yOffset: -size * 0.3, scale: size });
   rock.traverse((child) => {
     if (child.isMesh) {
-      child.castShadow = true;
-      child.receiveShadow = true;
-      child.material.metalness = 0; // rocks arent metal, it made them black
       child.material.color.setScalar(2.5); // brighter
     }
   });
-
-  rock.scale.setScalar(size);
-  rock.position.set(x, getIslandHeight(x, z) - size * 0.3, z); // sink it a bit so it doesnt float
-  scene.add(rock);
 }
 
 export function update(dt, time) {

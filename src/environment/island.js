@@ -54,7 +54,10 @@ async function addRock(scene, name, x, z, size) {
       child.material.color.setScalar(2.5); // brighter
     }
   });
-  world.colliders.push(new THREE.Box3().setFromObject(rock));
+
+  const box = new THREE.Box3().setFromObject(rock);
+  box.expandByVector(new THREE.Vector3(-2,0,-2));
+  world.colliders.push(box);
 }
 
 export function update(dt, time) {

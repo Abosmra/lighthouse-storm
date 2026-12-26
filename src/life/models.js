@@ -13,6 +13,7 @@ export async function init(scene, camera, renderer) {
 
   //find the dimensions of the model box
   const LHbox = new THREE.Box3().setFromObject(lightHouse);
+  LHbox.expandByVector(new THREE.Vector3(-6,0,-6));
   world.colliders.push(LHbox);
 
   //set the position of the beam
@@ -23,7 +24,6 @@ export async function init(scene, camera, renderer) {
   )
 }
 
-// why is this needed if the models are static/ dont have animations?
 export function update(dt, time) {
-  // TODO
+  // static models so update not needed
 }

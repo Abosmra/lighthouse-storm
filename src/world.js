@@ -11,4 +11,6 @@ export const world = {
   lampPosition: new THREE.Vector3(),         // Set by models.js (Zeyad). Used by beam.js (Mohamed).
   flashLight: null,                          // Set by lights.js (Mohamed). Flashed by lightning.js (Zeyad).
   firePosition: new THREE.Vector3(),         // Set by fire.js (Mohamed). Used for the fire sound in audio.js (Zeyad).
+  colliders: [],
+  walkables: [],
 };
